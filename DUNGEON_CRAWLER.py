@@ -23,6 +23,19 @@ def explore_room(rooms_explored, gold, inventory):
     return rooms_explored, gold, inventory
 
 
+def use_health_potion(health, inventory):
+    if "Health Potion" in inventory:
+        healing_amount = 25
+        health = min(health + healing_amount, 100)
+        inventory.remove("Health Potion")
+        print(f"Your health is now {health}")
+    else:
+        print("You don't have any Health Potions.")
+
+    return health, inventory
+
+
+
 
 def view_inventory(inventory):
     print("\n===== INVENTORY =====")
@@ -59,7 +72,7 @@ def main_menu(name, health, gold, rooms_explored, inventory):
         elif choice == 2:
             view_inventory(inventory)
         elif choice == 3:
-            print("You used a health potion.")
+            health, inventory = use_health_potion(health, inventory)
         elif choice == 4:
             print("You saved your game.")
         elif choice == 5:
