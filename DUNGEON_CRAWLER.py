@@ -4,29 +4,40 @@ import random
 def explore_room(rooms_explored, gold, inventory):
     rooms_explored += 1
     number = random.randint(1, 10)
+
     if number >= 1 and number <= 4:
         print("A Monster Appears...")
     elif number >= 5 and number <= 7:
-        print("You find a Chest!")
+        print("\nYou find a Chest!")
         gold_amount = random.randint(10, 30)
         print(f"There was {gold_amount} gold inside!")
         gold += gold_amount
-        print(f"You have {gold} gold.")
-
+        print(f"You have {gold} gold.\n")
     elif number >= 8 and number <= 9:
-        print("You find a Health Potion!")
+        print("\nYou find a Health Potion!")
         inventory.append("Health Potion")
-        print("The potion has been added to your inventory.")
+        print("The potion has been added to your inventory.\n")
     else:
         print("You enter a dark, empty room.")
 
     return rooms_explored, gold, inventory
+
+
+
+def view_inventory(inventory):
+    print("\n===== INVENTORY =====")
+    if len(inventory) == 0:
+        print("Your inventory is empty.")
+    else:
+        for i, item in enumerate(inventory, start=1):
+            print(f"{i}. {item}")
+
+    total = len(inventory)
+    print(f"Total items: {total}")
+    print()
+
+
     
-
-
-
-
-
 def main_menu(name, health, gold, rooms_explored, inventory):
     while True:
         print("===== MAIN MENU =====")
@@ -46,13 +57,13 @@ def main_menu(name, health, gold, rooms_explored, inventory):
         if choice == 1:
             rooms_explored, gold, inventory = explore_room(rooms_explored, gold, inventory)
         elif choice == 2:
-            print("You open your backpack.")
+            view_inventory(inventory)
         elif choice == 3:
             print("You used a health potion.")
         elif choice == 4:
             print("You saved your game.")
         elif choice == 5:
-            print("You aren't quite ready traveller, goodbye.")
+            print("You aren't quite ready traveller, Goodbye.")
             break
         else:
             print("Invalid choice, Please try again.")
@@ -83,8 +94,6 @@ def start_menu():
         else:
             print("Invalid Number.")
 
-
-    
 
 
 def main():
