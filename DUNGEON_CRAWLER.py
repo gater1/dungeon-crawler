@@ -1,5 +1,34 @@
 import random
 
+def monster_encounter(health, gold):
+    monster = random.randint(1, 3)
+    if monster == 1:
+        monster_name = "Zombie"
+        monster_health = 20
+        min_damage = 3
+        max_damage = 8
+        print("A Zombie emerges from the ground...")
+    elif monster == 2:
+        monster_name = "Skeleton"
+        monster_health = 30
+        min_damage = 5
+        max_damage = 10
+        print("A Skeleton with old armour appears!")
+    else:
+        monster_name = "Demon"
+        monster_health = 40
+        min_damage = 7
+        max_damage = 12
+        print("A Demon climbs out of hell...")
+
+
+    print(f"Your Health: {health}")
+    print(f"{monster_name} Health: {monster_health}")
+
+
+
+
+
 
 def explore_room(rooms_explored, gold, inventory):
     rooms_explored += 1
