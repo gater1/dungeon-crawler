@@ -1,6 +1,8 @@
 import random
 import pickle
 
+
+# Handles monster battles, attacking, and escaping.
 def monster_encounter(health, gold):
     print("===== COMBAT =====")
     print()
@@ -70,7 +72,7 @@ def monster_encounter(health, gold):
     return health, gold
 
 
-
+# Handles room exploration, monster gold and health potion rates.
 def explore_room(rooms_explored, health, gold, inventory):
     rooms_explored += 1
     number = random.randint(1, 10)
@@ -92,7 +94,7 @@ def explore_room(rooms_explored, health, gold, inventory):
 
     return rooms_explored, health, gold, inventory
 
-
+# Handles consuming health potions.
 def use_health_potion(health, inventory):
     if "Health Potion" in inventory:
         healing_amount = 25
@@ -106,7 +108,7 @@ def use_health_potion(health, inventory):
 
 
 
-
+# Displays player inventory and total items.
 def view_inventory(inventory):
     print("\n===== INVENTORY =====")
     if len(inventory) == 0:
@@ -119,13 +121,15 @@ def view_inventory(inventory):
     print(f"Total items: {total}")
     print()
 
-
+# Saves game
 def save_game(name, health, gold, rooms_explored, inventory):
     save_data = [name, health, gold, rooms_explored, inventory]
     with open("dungeon_save.dat", "wb") as file:
         pickle.dump(save_data, file)
     print("Game saved successfully")
 
+
+# Loads Game
 def load_game():
     try:
         with open("dungeon_save.dat", "rb") as file:
@@ -137,7 +141,7 @@ def load_game():
     name, health, gold, rooms_explored, inventory = save_data
     return name, health, gold, rooms_explored, inventory
 
-    
+# Displays main menu, player stats, command options, and handles winning/losing conditions
 def main_menu(name, health, gold, rooms_explored, inventory):
     while True:
         print("===== MAIN MENU =====")
@@ -189,7 +193,7 @@ def main_menu(name, health, gold, rooms_explored, inventory):
             print("Invalid choice, Please try again.")
 
 
-
+# Displays start menu + command options
 def start_menu():
     print("===== DUNGEON CRAWLER =====")
     print("1. New Game")
@@ -222,7 +226,7 @@ def start_menu():
             print("Invalid Number.")
 
 
-
+# Runs the game and returns to the starting menu after each game.
 def main():
     while True:
         game_data = start_menu()
@@ -234,5 +238,6 @@ def main():
 
         main_menu(name, health, gold, rooms_explored, inventory)
 
+# Starts the game.
 if __name__ == "__main__":
     main()
