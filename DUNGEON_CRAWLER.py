@@ -1,4 +1,5 @@
 import random
+import pickle
 
 def monster_encounter(health, gold):
     print("===== COMBAT =====")
@@ -29,7 +30,11 @@ def monster_encounter(health, gold):
     while monster_health > 0 and health > 0:
         print("1. Attack")
         print("2. Flee")
-        choice = int(input("\nEnter choice: "))
+        try:
+            choice = int(input("\nEnter choice: "))
+        except ValueError:
+            print("Please enter a valid number.")
+            continue
 
         if choice == 1:
             player_damage = random.randint(8, 15)
@@ -63,9 +68,6 @@ def monster_encounter(health, gold):
             print("Invalid number, try again.")
 
     return health, gold
-
-
-
 
 
 
@@ -118,6 +120,23 @@ def view_inventory(inventory):
     print()
 
 
+def save_game(name, health, gold, rooms_explored, inventory):
+    save_data = [name, health, gold, rooms_explored, inventory]
+    with open("dungeon_save.dat", "wb") as file:
+        pickle.dump(save_data, file)
+    print("Game saved successfully")
+
+def load_game():
+    try:
+        with open("dungeon_save.dat", "rb") as file:
+            save_data = pickle.load(file)
+    except FileNotFoundError:
+        print("No saved game found!")
+        return None
+    
+    name, health, gold, rooms_explored, inventory = save_data
+    return name, health, gold, rooms_explored, inventory
+
     
 def main_menu(name, health, gold, rooms_explored, inventory):
     while True:
@@ -134,7 +153,12 @@ def main_menu(name, health, gold, rooms_explored, inventory):
         print("5. Quit Game")
         print()
 
-        choice = int(input("Choice: "))
+        try:
+            choice = int(input("Choice: "))
+        except ValueError:
+            print("Please enter a valid number.")
+            continue
+
         if choice == 1:
             rooms_explored, health, gold, inventory = explore_room(rooms_explored, health, gold, inventory)
             if health <= 0:
@@ -157,9 +181,9 @@ def main_menu(name, health, gold, rooms_explored, inventory):
         elif choice == 3:
             health, inventory = use_health_potion(health, inventory)
         elif choice == 4:
-            print("You saved your game.")
+            save_game(name, health, gold, rooms_explored, inventory)
         elif choice == 5:
-            print("You aren't quite ready traveller, Goodbye.")
+            print(f"You aren't quite ready {name}, Goodbye.")
             break
         else:
             print("Invalid choice, Please try again.")
@@ -174,44 +198,41 @@ def start_menu():
     print()
 
     while True:
-        choice = int(input("Enter your choice: "))
+        try:
+            choice = int(input("Enter your choice: "))
+        except ValueError:
+            print("Please enter a valid number.")
+            continue
         if choice == 1:
             name = input("\nEnter your name: ")
             print(f"Welcome to Dungeon Crawler, {name}!")
             print("You must survive 10 rooms to escape!")
             print()
-            return name
+            return name, 100, 0, 0, []
         elif choice == 2:
-            print("STILL WORKING ON LOADING FUNCTION")
-            break
+            save_data = load_game()
+            if save_data == None:
+                continue
+            name, health, gold, rooms_explored, inventory = save_data
+            return name, health, gold, rooms_explored, inventory
         elif choice == 3:
             print("Goodbye traveller, come back when you aren't afraid...")
-            break
+            return None
         else:
             print("Invalid Number.")
 
 
 
 def main():
-    name = start_menu()
+    while True:
+        game_data = start_menu()
 
-    if name != None:   
-        health = 100
-        gold = 0
-        rooms_explored = 0
-        inventory = []
+        if game_data == None:
+            break
+
+        name, health, gold, rooms_explored, inventory = game_data
 
         main_menu(name, health, gold, rooms_explored, inventory)
-
-
-
-
-
-
-
-
-
-
 
 if __name__ == "__main__":
     main()
