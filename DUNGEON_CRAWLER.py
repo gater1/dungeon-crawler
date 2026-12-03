@@ -1,6 +1,8 @@
 import random
 
 def monster_encounter(health, gold):
+    print("===== COMBAT =====")
+    print()
     monster = random.randint(1, 3)
     if monster == 1:
         monster_name = "Zombie"
@@ -13,7 +15,7 @@ def monster_encounter(health, gold):
         monster_health = 30
         min_damage = 5
         max_damage = 10
-        print("A Skeleton with old armour appears!")
+        print("A Skeleton in old armour appears!")
     else:
         monster_name = "Demon"
         monster_health = 40
@@ -21,21 +23,58 @@ def monster_encounter(health, gold):
         max_damage = 12
         print("A Demon climbs out of hell...")
 
-
-    print(f"Your Health: {health}")
+    print(f"\nYour Health: {health}")
     print(f"{monster_name} Health: {monster_health}")
 
+    while monster_health > 0 and health > 0:
+        print("1. Attack")
+        print("2. Flee")
+        choice = int(input("\nEnter choice: "))
+
+        if choice == 1:
+            player_damage = random.randint(8, 15)
+            monster_health = max(monster_health - player_damage, 0)
+            print(f"\nYou dealt {player_damage} damage!")
+            print(f"{monster_name} Health: {monster_health}")
+
+            if monster_health <= 0:
+                print(f"You defeated the {monster_name}!")
+                gold += 10
+                print("You earned 10 gold!")
+            elif monster_health > 0:
+                monster_damage = random.randint(min_damage, max_damage)
+                health = max(health - monster_damage, 0)
+                print(f"\n{monster_name} dealt {monster_damage} damage!")
+                print(f"Your Health: {health}")
+
+        elif choice == 2:
+            escape = random.randint(1, 2)
+
+            if escape == 1:
+                print("You successfully fled the battle!")
+                break
+            else:
+                print("You didn't get away!")
+                monster_damage = random.randint(min_damage, max_damage)
+                health = max(health - monster_damage, 0)
+                print(f"{monster_name} dealt {monster_damage} damage!")
+                print(f"Your Health: {health}")
+        else:
+            print("Invalid number, try again.")
+
+    return health, gold
 
 
 
 
 
-def explore_room(rooms_explored, gold, inventory):
+
+def explore_room(rooms_explored, health, gold, inventory):
     rooms_explored += 1
     number = random.randint(1, 10)
 
     if number >= 1 and number <= 4:
-        print("A Monster Appears...")
+        health, gold = monster_encounter(health, gold)
     elif number >= 5 and number <= 7:
         print("\nYou find a Chest!")
         gold_amount = random.randint(10, 30)
@@ -49,7 +88,7 @@ def explore_room(rooms_explored, gold, inventory):
     else:
         print("You enter a dark, empty room.")
 
-    return rooms_explored, gold, inventory
+    return rooms_explored, health, gold, inventory
 
 
 def use_health_potion(health, inventory):
@@ -97,7 +136,22 @@ def main_menu(name, health, gold, rooms_explored, inventory):
 
         choice = int(input("Choice: "))
         if choice == 1:
-            rooms_explored, gold, inventory = explore_room(rooms_explored, gold, inventory)
+            rooms_explored, health, gold, inventory = explore_room(rooms_explored, health, gold, inventory)
+            if health <= 0:
+                print("\n===== GAME OVER =====")
+                print(f"{name}, you have been defeated!")
+                print(f"Rooms explored: {rooms_explored}")
+                print(f"Total Gold: {gold}")
+                print("Better luck next time!")
+                break
+            elif rooms_explored == 10:
+                print("\n===== CONGRATULATIONS! =====")
+                print(f"{name} has escaped the dungeon!")
+                print(f"Rooms Explored: {rooms_explored}")
+                print(f"Remaining Health: {health}")
+                print(f"Total Gold: {gold}")
+                print("You Win!")
+                break
         elif choice == 2:
             view_inventory(inventory)
         elif choice == 3:
